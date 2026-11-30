@@ -19,7 +19,7 @@ _darcs
 ^/README.*
 ^/LICENSE.*
 ^/COPYING
-^/AGENTS\.md$
+^/AGENTS.*
 
 ^\.stowrc$
 ^\.stow$
