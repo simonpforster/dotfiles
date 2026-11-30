@@ -7,7 +7,10 @@ Managed with [GNU Stow](https://www.gnu.org/software/stow/). Each top-level dire
 ```sh
 git clone <repo-url> ~/dotfiles
 cd ~/dotfiles && stow nvim git zed yazi rex
+git config --global core.excludesFile ~/.config/git/ignore
 ```
+
+`git/git/ignore` links to `~/.config/git/ignore`. It takes effect only after `core.excludesFile` points there.
 
 ## Structure
 
@@ -19,7 +22,7 @@ Each package mirrors its `~/.config/<app>/` layout:
 
 | Package | Contents |
 | ------- | -------- |
-| `nvim`  | Neovim config (kickstart-based), plugins in `lua/custom/plugins/` |
+| `nvim`  | Neovim config (kickstart-based), plugins in `lua/custom/plugins/`, pinned in `lazy-lock.json` |
 | `git`   | Global git ignore patterns |
 | `zed`   | Zed editor preferences |
 | `yazi`  | Yazi file manager config |
@@ -33,7 +36,7 @@ Each package mirrors its `~/.config/<app>/` layout:
 | ---- | ------- |
 | [GNU Stow](https://www.gnu.org/software/stow/) | `brew install stow` |
 | [Neovim](https://neovim.io/) >= 0.12 | `brew install neovim` |
-| [tree-sitter CLI](https://tree-sitter.github.io/) | `brew install tree-sitter-cli` |
+| [tree-sitter CLI](https://tree-sitter.github.io/) >= 0.26 | `brew install tree-sitter-cli` |
 
 ### Rust
 
@@ -43,6 +46,14 @@ Each package mirrors its `~/.config/<app>/` layout:
 | rust-analyzer | `rustup component add rust-analyzer` |
 
 Add `rust-analyzer` to every toolchain you use (stable, nightly, etc.).
+
+### Scala
+
+| Tool | Install |
+| ---- | ------- |
+| [Coursier](https://get-coursier.io/) | `brew install coursier` |
+
+The `cs` binary must be on `PATH` for Neovim Metals.
 
 ### Auto-installed by Mason
 
