@@ -1,6 +1,6 @@
 # Dotfiles
 
-Managed with [GNU Stow](https://www.gnu.org/software/stow/). Each top-level directory is a stow package. `--no-folding` is set in `.stowrc` so stow creates individual file symlinks (not directory symlinks), preventing credential leaks.
+Managed with [GNU Stow](https://www.gnu.org/software/stow/). Each top-level directory is a stow package. `.stowrc` sets `--target=~/.config` and `--no-folding`, so `stow` writes individual file symlinks under `~/.config` and leaves other files in those directories alone.
 
 ## Install
 
@@ -26,7 +26,7 @@ Each package mirrors its `~/.config/<app>/` layout:
 | `git`   | Global git ignore patterns |
 | `zed`   | Zed editor preferences |
 | `yazi`  | Yazi file manager config |
-| `rex`   | Rex terminal config |
+| `rex`   | Placeholder. `README.md` links to the Rex docs; no config is stored here |
 
 ## Dependencies
 
@@ -57,4 +57,4 @@ The `cs` binary must be on `PATH` for Neovim Metals.
 
 ### Auto-installed by Mason
 
-lua_ls, stylua (>= 2.2.0), codelldb, delve, markdownlint
+lua_ls, stylua, codelldb, delve, markdownlint
