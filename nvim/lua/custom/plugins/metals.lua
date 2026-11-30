@@ -1,6 +1,5 @@
 -- Metals (Scala LSP) via nvim-metals.
--- Navigation/hover/diagnostic keymaps come from the global LspAttach autocmd in
--- init.lua, so this only wires up the Metals client itself.
+-- Navigation, hover, and diagnostic keymaps come from the LspAttach autocmd in lsp.lua.
 return {
   {
     'scalameta/nvim-metals',
@@ -9,7 +8,7 @@ return {
     opts = function()
       local metals_config = require('metals').bare_config()
 
-      -- Broadcast blink.cmp completion capabilities to Metals (same as init.lua).
+      -- Broadcast blink.cmp completion capabilities to Metals.
       metals_config.capabilities = require('blink.cmp').get_lsp_capabilities()
 
       metals_config.settings = {

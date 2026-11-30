@@ -14,6 +14,3 @@
 # Zed session data
 conversations/
 prompts/
-
-# Stow configuration (handled by stow)
-.stowrc

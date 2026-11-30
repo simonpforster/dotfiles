@@ -57,8 +57,6 @@ Before committing any file to this public repository:
 
 | File | Status | Reason |
 |------|--------|--------|
-| `gh/config.yml` | ✅ SAFE | Global CLI settings only, no secrets |
-| `gh/hosts.yml` | ✅ SAFE (sanitized) | Username removed, only protocol preference |
 | `git/ignore` | ✅ SAFE | Local repo exclusions pattern |
 | `nvim/*` | ✅ SAFE | Neovim Lua configuration, no credentials |
 | `zed/settings.json` | ✅ SAFE | Editor preferences only |
@@ -68,9 +66,10 @@ Before committing any file to this public repository:
 
 ## 🚨 Recent Security Fixes Applied
 
-1. **Removed username from `gh/hosts.yml`**
-   - Before: `user: simonpforster` (PII exposure)
-   - After: Removed entirely, only protocol preference remains
+1. **Removed the `gh` package**
+   - `~/.config/gh/hosts.yml` holds the GitHub CLI login
+   - Stow would replace that directory and hide the login file
+   - Protocol and aliases stay in the local `gh` config, not in this repo
 
 2. **Added comprehensive `.gitignore`**
    - Excludes session data and sensitive files that may be created locally

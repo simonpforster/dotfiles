@@ -5,8 +5,14 @@ This repository contains configuration files for various tools and applications,
 ## Install
 
 ```sh
-cd ~/dotfiles && stow --target ~/.config .
+cd ~/dotfiles
+stow .
+git config --global core.excludesFile ~/.config/git/ignore
 ```
+
+`.stowrc` sets the Stow target to `~/.config`. Each top-level directory is one package, so `nvim/init.lua` links to `~/.config/nvim/init.lua` and `zed/settings.json` links to `~/.config/zed/settings.json`. Stow will not replace a real directory that already exists at the target; move that directory aside before installing the package.
+
+`git/ignore` is the global Git exclude file. It takes effect only after `core.excludesFile` points at `~/.config/git/ignore`.
 
 ## Dependencies
 
@@ -16,9 +22,11 @@ cd ~/dotfiles && stow --target ~/.config .
 |------|---------|---------|
 | [Neovim](https://neovim.io/) ≥ 0.12 | `brew install neovim` | nvim config |
 | [GNU Stow](https://www.gnu.org/software/stow/) | `brew install stow` | symlink management |
-| [tree-sitter CLI](https://tree-sitter.github.io/) | `brew install tree-sitter-cli` | nvim treesitter parser compilation |
-| [GitHub CLI](https://cli.github.com/) ≥ 2.0 | `brew install gh` | gh config |
-| [git](https://git-scm.com/) | usually pre-installed on macOS/Linux | git config |
+| [tree-sitter CLI](https://tree-sitter.github.io/) ≥ 0.26 | `brew install tree-sitter-cli` | nvim treesitter parser compilation |
+| [git](https://git-scm.com/) | usually pre-installed on macOS/Linux | git exclude file |
+| [Coursier](https://get-coursier.io/) | `brew install coursier` | nvim Metals (Scala LSP). The `cs` binary must be on `PATH` |
+
+Mason, started by the Neovim config, installs `lua_ls`, `stylua`, `markdownlint`, `codelldb`, and `delve` on first launch.
 
 ### Rust (rustup)
 
@@ -27,28 +35,26 @@ cd ~/dotfiles && stow --target ~/.config .
 | [rustup](https://rustup.rs/) | `curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs \| sh` | Rust toolchain management |
 | rust-analyzer | `rustup component add rust-analyzer` | nvim LSP (via rustaceanvim) |
 
-> **Note:** Add `rust-analyzer` to every toolchain you use (stable, nightly, etc.). Zed is a Rust application and requires rustup.
+> Add `rust-analyzer` to every toolchain you use (stable, nightly, etc.).
 
 ## Repository Structure
 
 ```
 dotfiles/
-├── README.md              # This file - project documentation
-├── .gitignore            # Local ignore patterns for git
-├── gh/                   # GitHub CLI configuration
-│   ├── config.yml        # Global settings (protocol, editor, pager)
-│   └── hosts.yml         # Host-specific configs (sanitized, no secrets)
-├── git/                  # Git ignore patterns for local repos
-│   └── ignore            # Patterns to exclude from git tracking
-├── nvim/                 # Neovim Lua configuration
-│   ├── nvim/             # Main neovim config directory
-│   │   ├── init.lua      # Primary configuration file
-│   │   └── lua/custom/plugins/*.lua  # Custom plugin definitions
-├── zed/                  # Zed editor settings (Rust-based IDE)
-│   ├── settings.json     # Editor preferences and layout
-│   └── settings_backup.json  # Previous settings backup
-└── yazi/                 # File manager configuration
-    └── yazi.toml         # File manager configuration with nvim integration
+├── README.md              # This file
+├── .gitignore             # Local ignore patterns for git
+├── .stowrc                # Stow target (~/.config)
+├── git/                   # Global git exclude file
+│   └── ignore             # Patterns to exclude from every repo
+├── nvim/                  # Neovim Lua configuration
+│   ├── init.lua           # Primary configuration file
+│   ├── lazy-lock.json     # Pinned plugin commits
+│   └── lua/custom/plugins/*.lua
+├── zed/                   # Zed editor settings
+│   └── settings.json
+└── yazi/                  # File manager configuration
+    └── yazi.toml
+```
 
 ## Best Practices
 
@@ -57,28 +63,22 @@ dotfiles/
 This repository follows security best practices:
 
 - ✅ **No secrets**: No passwords, API keys, tokens, or credentials are committed
-- ✅ **Sanitized configs**: User-specific data (like GitHub usernames) is excluded from public repos  
+- ✅ **Sanitized configs**: User-specific data (like GitHub usernames) is excluded from public repos
 - ⚠️ **Local-only configs**: Some configurations in `~/.config/` may contain private data not tracked here
-
-### Shell Configurations
-
-Shell configurations follow best practices:
-
-- **Zsh**: Primary interactive shell with [Powerlevel10k](https://github.com/romkatv/powerlevel10k) prompt theme
-- Each shell has its own configuration under `~/.config/{zsh,bash}/` after stow
 
 ### Git Workflow
 
 This repository uses GNU Stow for symlink management:
 
 1. **Clone**: `git clone <repo-url> ~/dotfiles`
-2. **Install**: `cd ~/dotfiles && stow --target ~/.config .`
-3. **Update**: Edit files in the repo, then `stow` again
-4. **Rollback**: Use git to restore previous commit if needed
+2. **Install**: `cd ~/dotfiles && stow .`
+3. **Git excludes**: `git config --global core.excludesFile ~/.config/git/ignore`
+4. **Update**: Edit files in the repo. Run `stow .` again after adding a package
+5. **Rollback**: Use git to restore a previous commit if needed
 
 ### Project-Specific Configs
 
-Project-specific configurations (like `.claude/settings.local.json`) are excluded from the repository via `.gitignore`. These should be managed locally or through project-specific configuration management.
+Project-specific configurations (like `.claude/settings.local.json`) are excluded from the repository via `.gitignore` and from other repositories via `git/ignore`. These should be managed locally.
 
 ## Maintenance
 
@@ -88,4 +88,4 @@ Project-specific configurations (like `.claude/settings.local.json`) are exclude
 
 ---
 
-*Last updated: $(date -u +%Y-%m-%d)*
+*Last updated: 2026-11-18*
