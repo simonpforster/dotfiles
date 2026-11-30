@@ -6,8 +6,16 @@ Managed with [GNU Stow](https://www.gnu.org/software/stow/). Each top-level dire
 
 ```sh
 git clone <repo-url> ~/dotfiles
-cd ~/dotfiles && stow nvim git zed yazi rex
+cd ~/dotfiles && stow nvim git zed yazi rex zsh
 git config --global core.excludesFile ~/.config/git/ignore
+```
+
+### Bootstrap zsh
+
+zsh reads `~/.zshenv` from `$HOME` before anything else. Create a bootstrap file that points zsh to the stowed config:
+
+```sh
+printf 'export ZDOTDIR="$HOME/.config/zsh"\n[[ -f "$ZDOTDIR/.zshenv" ]] && . "$ZDOTDIR/.zshenv"\n' > ~/.zshenv
 ```
 
 `git/git/ignore` links to `~/.config/git/ignore`. It takes effect only after `core.excludesFile` points there.
@@ -27,6 +35,7 @@ Each package mirrors its `~/.config/<app>/` layout:
 | `zed`   | Zed editor preferences |
 | `yazi`  | Yazi file manager config |
 | `rex`   | Placeholder. `README.md` links to the Rex docs; no config is stored here |
+| `zsh`   | Zsh config (oh-my-zsh, p10k), requires `ZDOTDIR` bootstrap (see Install) |
 
 ## Dependencies
 
