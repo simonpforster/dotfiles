@@ -111,20 +111,15 @@ alias zshconfig="nvim $ZDOTDIR/.zshrc"
 alias ohmyzsh="nvim ~/.oh-my-zsh"
 
 
-# The next line updates PATH for the Google Cloud SDK.
-if [ -f '/Users/simonforster/Downloads/google-cloud-sdk/path.zsh.inc' ]; then . '/Users/simonforster/Downloads/google-cloud-sdk/path.zsh.inc'; fi
-
-# The next line enables shell command completion for gcloud.
-if [ -f '/Users/simonforster/Downloads/google-cloud-sdk/completion.zsh.inc' ]; then . '/Users/simonforster/Downloads/google-cloud-sdk/completion.zsh.inc'; fi
+# Google Cloud SDK
+if [[ -f "$HOME/google-cloud-sdk/path.zsh.inc" ]]; then . "$HOME/google-cloud-sdk/path.zsh.inc"; fi
+if [[ -f "$HOME/google-cloud-sdk/completion.zsh.inc" ]]; then . "$HOME/google-cloud-sdk/completion.zsh.inc"; fi
 
 export PYENV_ROOT="$HOME/.pyenv"
 [[ -d $PYENV_ROOT/bin ]] && export PATH="$PYENV_ROOT/bin:$PATH"
-eval "$(pyenv init - zsh)"
-# The following lines have been added by Docker Desktop to enable Docker CLI completions.
-fpath=(/Users/simonforster/.docker/completions $fpath)
-autoload -Uz compinit
-compinit
-# End of Docker CLI completions
+command -v pyenv >/dev/null && eval "$(pyenv init - zsh)"
+# Docker CLI completions
+[[ -d "$HOME/.docker/completions" ]] && fpath=("$HOME/.docker/completions" $fpath)
 
 export NVM_DIR="$HOME/.nvm"
 [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
@@ -134,7 +129,4 @@ export PATH="$HOME/.local/bin:$PATH"
 # To customize prompt, run `p10k configure` or edit ~/.p10k.zsh.
 [[ ! -f $ZDOTDIR/.p10k.zsh ]] || source $ZDOTDIR/.p10k.zsh
 
-alias board-pi='TERM=xterm-256color ssh simon@192.168.10.10'
-alias router='TERM=xterm-256color ssh root@192.168.8.1'
-alias armitage='TERM=xterm-256color ssh simonpforster@192.168.8.2'
 
