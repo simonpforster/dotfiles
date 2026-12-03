@@ -6,20 +6,10 @@ Managed with [GNU Stow](https://www.gnu.org/software/stow/). Each top-level dire
 
 ```sh
 git clone <repo-url> ~/dotfiles
-cd ~/dotfiles && stow nvim git zed yazi rex zsh
-git config --global core.excludesFile ~/.config/git/ignore
+cd ~/dotfiles && ./setup.sh
 ```
 
-### Bootstrap zsh
-
-zsh reads `~/.zshenv` from `$HOME` before anything else. Create a bootstrap file that points zsh to the stowed config:
-
-```sh
-cat > ~/.zshenv <<'EOF'
-export ZDOTDIR="$HOME/.config/zsh"
-[[ -f "$ZDOTDIR/.zshenv" ]] && . "$ZDOTDIR/.zshenv"
-EOF
-```
+`setup.sh` is idempotent — it installs Oh My Zsh, Powerlevel10k, and zsh-autosuggestions if missing, stows all packages, sets `core.excludesFile`, and bootstraps `ZDOTDIR` in `~/.zshenv`.
 
 `git/git/ignore` links to `~/.config/git/ignore`. It takes effect only after `core.excludesFile` points there.
 
@@ -56,6 +46,7 @@ Each package mirrors its `~/.config/<app>/` layout:
 | ---- | ------- |
 | [Oh My Zsh](https://ohmyz.sh/) | `sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)"` |
 | [Powerlevel10k](https://github.com/romkatv/powerlevel10k) | `git clone --depth=1 https://github.com/romkatv/powerlevel10k.git ${ZSH_CUSTOM:-$HOME/.oh-my-zsh/custom}/themes/powerlevel10k` |
+| [zsh-autosuggestions](https://github.com/zsh-users/zsh-autosuggestions) | `git clone https://github.com/zsh-users/zsh-autosuggestions ${ZSH_CUSTOM:-$HOME/.oh-my-zsh/custom}/plugins/zsh-autosuggestions` |
 
 ### Rust
 
