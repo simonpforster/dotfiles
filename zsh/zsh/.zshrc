@@ -6,7 +6,7 @@ fi
 export ZSH="$HOME/.oh-my-zsh"
 ZSH_THEME="powerlevel10k/powerlevel10k"
 
-plugins=(git zsh-autosuggestions docker pyenv nvm)
+plugins=(git zsh-autosuggestions docker pyenv nvm kubectl gradle)
 
 source $ZSH/oh-my-zsh.sh
 
